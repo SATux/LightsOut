@@ -1,0 +1,167 @@
+/* Common chart and table component styles */
+
+/* Chart containers */
+.chart-container {
+  position: relative;
+  width: 100%;
+}
+
+.chart-export-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  padding: 0.25rem 0;
+}
+
+.chart-export-btn {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 4px;
+  background: var(--surface-color, #2a2a2a);
+  color: var(--text-color, #eee);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.chart-export-btn:hover {
+  background: var(--hover-color, #3a3a3a);
+}
+
+.chart-export-btn:focus-visible {
+  outline: 2px solid var(--accent-color, #e10600);
+  outline-offset: 2px;
+}
+
+/* DataTable styles */
+.data-table-container {
+  width: 100%;
+  overflow: hidden;
+}
+
+.data-table-wrapper {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-table th {
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border-color, #444);
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.data-table th[aria-sort]:not([aria-sort="none"]) {
+  color: var(--accent-color, #e10600);
+}
+
+.data-table td {
+  padding: 0.4rem 0.75rem;
+  border-bottom: 1px solid var(--border-color, #333);
+}
+
+.data-table .filter-cell {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--border-color, #444);
+}
+
+.column-filter {
+  width: 100%;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.75rem;
+  border: 1px solid var(--border-color, #555);
+  border-radius: 3px;
+  background: var(--input-bg, #1a1a1a);
+  color: var(--text-color, #eee);
+}
+
+.column-filter:focus {
+  outline: 2px solid var(--accent-color, #e10600);
+  outline-offset: 1px;
+}
+
+.data-row:hover {
+  background: var(--hover-color, #2a2a2a);
+}
+
+.data-row.clickable {
+  cursor: pointer;
+}
+
+.data-row.clickable:focus-visible {
+  outline: 2px solid var(--accent-color, #e10600);
+  outline-offset: -2px;
+}
+
+.empty-row {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted-color, #888);
+  font-style: italic;
+}
+
+/* Pagination */
+.data-table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  font-size: 0.8rem;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.pagination-btn {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 3px;
+  background: var(--surface-color, #2a2a2a);
+  color: var(--text-color, #eee);
+  cursor: pointer;
+  min-width: 2rem;
+  text-align: center;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: var(--hover-color, #3a3a3a);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination-btn:focus-visible {
+  outline: 2px solid var(--accent-color, #e10600);
+  outline-offset: 2px;
+}
+
+.page-size-label {
+  margin-right: 0.25rem;
+}
+
+.page-size-select {
+  padding: 0.25rem;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 3px;
+  background: var(--surface-color, #2a2a2a);
+  color: var(--text-color, #eee);
+  margin-right: 0.75rem;
+}
+
+.page-indicator {
+  margin: 0 0.5rem;
+}

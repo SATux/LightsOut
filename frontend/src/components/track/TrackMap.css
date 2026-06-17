@@ -1,0 +1,128 @@
+/* TrackMap animation styles */
+
+.track-map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.track-map-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #888;
+  font-size: 1rem;
+}
+
+/* Smooth CSS transition for car marker position updates */
+.car-marker {
+  transition: transform 0.5s ease-out;
+  will-change: transform;
+}
+
+/* Track outline styling */
+.track-outline {
+  transition: stroke-width 0.2s ease;
+}
+
+/* Corner overlay hover effect */
+.corner-overlay:hover circle {
+  stroke: #ffffff;
+  stroke-width: 1.2;
+}
+
+/* DRS zone pulse animation for active zones */
+.drs-zone-overlay line {
+  transition: opacity 0.3s ease;
+}
+
+/* Start/finish line pulse during live sessions */
+@keyframes pulse-line {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.start-finish-overlay.live line {
+  animation: pulse-line 2s infinite;
+}
+
+/* Time scrubber styles */
+.time-scrubber {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #1a1a2e;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.time-scrubber__play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #3671c6;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s ease;
+}
+
+.time-scrubber__play-btn:hover {
+  background: #4a85d6;
+}
+
+.time-scrubber__play-btn:focus-visible {
+  outline: 2px solid #4a85d6;
+  outline-offset: 2px;
+}
+
+.time-scrubber__slider {
+  flex: 1;
+  height: 4px;
+  appearance: none;
+  background: #333;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.time-scrubber__slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3671c6;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.time-scrubber__slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.time-scrubber__slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #3671c6;
+  border: none;
+  cursor: pointer;
+}
+
+.time-scrubber__timestamp {
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #ccc;
+  min-width: 80px;
+  text-align: right;
+}

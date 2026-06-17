@@ -1,0 +1,11 @@
+__pycache__
+*.pyc
+*.pyo
+.venv
+.pytest_cache
+.hypothesis
+*.db
+*.db-shm
+*.db-wal
+tests/
+.DS_Store

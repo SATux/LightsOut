@@ -1,0 +1,227 @@
+/* === Session Selector === */
+.session-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 16px;
+  background: var(--color-bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+}
+
+.session-selector--error {
+  border-color: var(--color-error);
+}
+
+.session-selector__error-msg {
+  color: var(--color-error);
+  font-size: 14px;
+}
+
+/* Section */
+.session-selector__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.session-selector__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+}
+
+/* Year Select */
+.session-selector__select {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color var(--transition-speed);
+}
+
+.session-selector__select:hover {
+  border-color: var(--color-accent);
+}
+
+.session-selector__select:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Meeting List */
+.session-selector__meeting-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.session-selector__meeting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+
+.session-selector__meeting-item:hover {
+  background: var(--color-bg-hover);
+}
+
+.session-selector__meeting-item--selected {
+  background: var(--color-bg-hover);
+  border-left: 3px solid var(--color-primary);
+}
+
+.meeting-name {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.meeting-circuit {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Session List */
+.session-selector__session-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.session-selector__session-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition-speed);
+}
+
+.session-selector__session-item:hover {
+  background: var(--color-bg-hover);
+}
+
+.session-selector__session-item--selected {
+  background: var(--color-bg-hover);
+  border-left: 3px solid var(--color-accent);
+}
+
+.session-name {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  font-weight: 500;
+  flex: 1;
+}
+
+.session-type {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Session Status Badge */
+.session-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.session-badge--live {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+}
+
+.session-badge--completed {
+  background: rgba(30, 136, 229, 0.15);
+  color: var(--color-accent);
+}
+
+.session-badge--upcoming {
+  background: rgba(107, 114, 128, 0.15);
+  color: var(--color-text-muted);
+}
+
+/* Pulsing live indicator */
+.session-badge__pulse {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.8);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Skeleton loading */
+.session-selector__skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-bar {
+  height: 32px;
+  border-radius: 6px;
+  background: var(--color-bg-hover);
+  animation: shimmer 1.5s infinite;
+}
+
+.skeleton-bar--short {
+  width: 60%;
+}
+
+.skeleton-bar--medium {
+  width: 80%;
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.6;
+  }
+}
+
+/* Empty state */
+.session-selector__empty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 8px 12px;
+  font-style: italic;
+}

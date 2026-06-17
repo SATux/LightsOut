@@ -1,0 +1,415 @@
+/* === Admin Dashboard === */
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 1000px;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.admin-header-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+/* === Sections === */
+
+.admin-section {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.admin-section h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 16px;
+}
+
+.admin-section h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin: 16px 0 12px;
+}
+
+/* === Card Grid === */
+
+.admin-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.admin-card-grid--narrow {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.admin-card-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-card-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.admin-card-value--mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 14px;
+}
+
+/* === Status Colors === */
+
+.admin-status--ok {
+  color: var(--color-success);
+}
+
+.admin-status--healthy,
+.admin-status--ok {
+  color: var(--color-success);
+}
+
+.admin-status--error,
+.admin-status--unhealthy {
+  color: var(--color-error);
+}
+
+.admin-status--inactive {
+  color: var(--color-text-muted);
+}
+
+/* === Buttons === */
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--transition-speed), border-color var(--transition-speed);
+}
+
+.admin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.admin-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.admin-btn--secondary {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.admin-btn--secondary:hover:not(:disabled) {
+  background: var(--color-border);
+}
+
+.admin-btn--danger {
+  background: var(--color-error);
+  color: #fff;
+  border-color: var(--color-error);
+}
+
+.admin-btn--danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.admin-btn--danger-outline {
+  background: transparent;
+  color: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.admin-btn--danger-outline:hover:not(:disabled) {
+  background: var(--color-error);
+  color: #fff;
+}
+
+/* === Forms === */
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-form-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.admin-input {
+  padding: 8px 12px;
+  font-size: 14px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text-primary);
+  width: 100%;
+  max-width: 300px;
+}
+
+.admin-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.admin-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.admin-input-group .admin-input {
+  flex: 1;
+  max-width: 360px;
+}
+
+.admin-help-text {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* === Pruning === */
+
+.admin-pruning-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-pruning-form .admin-input {
+  max-width: 120px;
+}
+
+.admin-pruning-result {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-success);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--color-success);
+}
+
+.admin-pruning-history {
+  margin-top: 20px;
+}
+
+/* === API Key === */
+
+.admin-apikey-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-apikey-form {
+  margin-top: 4px;
+}
+
+.admin-apikey-delete {
+  margin-top: 8px;
+}
+
+.admin-confirm-delete {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-error);
+  border-radius: 6px;
+}
+
+.admin-confirm-delete p {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.admin-confirm-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* === Tables === */
+
+.admin-table-wrapper {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.admin-table th {
+  font-weight: 600;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.admin-table td {
+  color: var(--color-text-primary);
+}
+
+.admin-table tbody tr:hover {
+  background: var(--color-bg-hover);
+}
+
+/* === Badges === */
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.admin-badge--success {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+}
+
+.admin-badge--warning {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-warning);
+}
+
+.admin-badge--info {
+  background: rgba(30, 136, 229, 0.15);
+  color: var(--color-accent);
+}
+
+/* === State Messages === */
+
+.admin-loading {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.admin-error {
+  font-size: 13px;
+  color: var(--color-error);
+  padding: 8px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 4px;
+}
+
+.admin-empty {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.admin-rate-limit-note {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+/* === Responsive === */
+
+@media (max-width: 768px) {
+  .admin-dashboard {
+    gap: 24px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-header-actions {
+    margin-left: 0;
+  }
+
+  .admin-card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .admin-pruning-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-pruning-form .admin-input {
+    max-width: none;
+  }
+
+  .admin-input-group {
+    flex-direction: column;
+  }
+
+  .admin-input-group .admin-input {
+    max-width: none;
+  }
+}

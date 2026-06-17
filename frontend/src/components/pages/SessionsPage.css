@@ -1,0 +1,42 @@
+.sessions-page {
+  padding: 16px;
+}
+
+.sessions-page__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--color-text-primary);
+}
+
+.sessions-page__description {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+.sessions-page__layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.sessions-page__selector {
+  position: sticky;
+  top: 16px;
+}
+
+.sessions-page__details {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .sessions-page__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sessions-page__selector {
+    position: static;
+  }
+}

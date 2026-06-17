@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      - OPENF1_BASE_URL=${OPENF1_BASE_URL:-https://api.openf1.org/v1}
+      - POLLING_INTERVAL=${POLLING_INTERVAL:-5}
+      - CACHE_TTL_LIVE=${CACHE_TTL_LIVE:-10}
+      - CACHE_TTL_HISTORICAL=${CACHE_TTL_HISTORICAL:-86400}
+      - DB_PATH=/app/data/f1_dashboard.db
+      - API_KEY=${API_KEY:-}
+    volumes:
+      - backend_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/admin/health')"]
+      interval: 30s
+      timeout: 10s
+      start_period: 5s
+      retries: 3
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  backend_data:
